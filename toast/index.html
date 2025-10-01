@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="./styles.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <title>Toast test</title>
+    </head>
+    <body>
+        <div id="toast"></div>
+        <button onclick="showMessageSuccess()" class="btn showsuccess">
+            show Success
+        </button>
+        <button onclick="showMessageError()" class="btn showerror">
+            show Error
+        </button>
+
+        <script>
+            function toast({
+                title = "",
+                message = "",
+                type = "success",
+                duration = 3000,
+            }) {
+                const main = document.getElementById("toast");
+                const toast = document.createElement("div");
+                const icons = {
+                    success: "fa-solid fa-circle-check",
+                    info: "fa-solid fa-circle-exclamation",
+                    error: "fa-solid fa-circle-exclamation",
+                };
+                const delay = (duration / 1000).toFixed(2);
+                //them animation
+                toast.style.animation = `slideIn ease 1s forwards
+                ,fadeOut 1s  ${delay}s ease `;
+
+                //remove toast khi click x
+                toast.onclick = function (e) {
+                    if (e.target.closest(".toast__close")) {
+                        toast.style.animation = `fadeOut 3s ease forwards`;
+                        setTimeout(function () {
+                            main.removeChild(toast);
+                        }, 3000);
+                    }
+                };
+
+                const icon = icons[type];
+                toast.classList.add("toast", `toast__${type}`);
+                toast.innerHTML = `
+                <div class="toast__icon">
+                    <i class="${icon}"></i>
+                </div>
+                <div class="toast__body">
+                    <h3 class="toast__title">${title}</h3>
+                    <p class="toast__message">
+                       ${message}
+                    </p>
+                </div>
+                <div class="toast__close">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            `;
+                //thêm toast
+                main.appendChild(toast);
+                //xóa toast
+                setTimeout(function () {
+                    main.removeChild(toast);
+                }, duration + 1000);
+            }
+
+            function showMessageSuccess() {
+                toast({
+                    title: "Thành công ",
+                    message: "Bạn đã đăng ký thành công. ",
+                    type: "success",
+                    duration: 3000,
+                });
+            }
+            function showMessageError() {
+                toast({
+                    title: "Thất bại !",
+                    message: "Có lỗi xảy ra , vui lòng thử lại sau . ",
+                    type: "error",
+                    duration: 3000,
+                });
+            }
+        </script>
+    </body>
+</html>
